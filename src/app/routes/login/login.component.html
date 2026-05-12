@@ -1,0 +1,151 @@
+<!-- ── Região de anúncio para leitores de tela (aria-live) ── -->
+<div
+  role="alert"
+  aria-live="assertive"
+  aria-atomic="true"
+  class="sr-only">
+  {{ liveMessage() }}
+</div>
+
+<!-- ── Wrapper de tela cheia ── -->
+<div class="login-wrapper" aria-labelledby="login-title">
+
+  <!-- ── Card central ── -->
+  <div class="login-card mat-elevation-z8">
+
+    <!-- Branding / Logo -->
+    <div class="login-brand" role="banner">
+      <div class="login-brand__icon" aria-hidden="true">
+        <mat-icon>admin_panel_settings</mat-icon>
+      </div>
+      <h1 id="login-title" class="login-brand__title">AppSevenAdmin</h1>
+      <p class="login-brand__subtitle">Painel de Moderação</p>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <!-- ── Formulário ── -->
+    <form
+      [formGroup]="form"
+      (ngSubmit)="onSubmit()"
+      novalidate
+      class="login-form"
+      aria-label="Formulário de login">
+
+      <!-- Campo E-mail -->
+      <mat-form-field appearance="outline" class="login-form__field">
+        <mat-label>E-mail</mat-label>
+        <input
+          matInput
+          id="field-email"
+          type="email"
+          formControlName="email"
+          placeholder="seu@email.com"
+          autocomplete="email"
+          [attr.aria-describedby]="emailCtrl.invalid && emailCtrl.touched ? 'error-email' : null"
+          [attr.aria-invalid]="emailCtrl.invalid && emailCtrl.touched"
+          inputmode="email" />
+        <mat-icon matPrefix aria-hidden="true">mail_outline</mat-icon>
+
+        @if (emailCtrl.invalid && emailCtrl.touched) {
+          <mat-error id="error-email" role="alert">
+            {{ emailErrorMsg() }}
+          </mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Campo Senha -->
+      <mat-form-field appearance="outline" class="login-form__field">
+        <mat-label>Senha</mat-label>
+        <input
+          matInput
+          id="field-password"
+          [type]="hidePass() ? 'password' : 'text'"
+          formControlName="password"
+          autocomplete="current-password"
+          [attr.aria-describedby]="passwordCtrl.invalid && passwordCtrl.touched ? 'error-password' : null"
+          [attr.aria-invalid]="passwordCtrl.invalid && passwordCtrl.touched" />
+        <mat-icon matPrefix aria-hidden="true">lock_outline</mat-icon>
+        <button
+          matSuffix
+          mat-icon-button
+          type="button"
+          (click)="hidePass.set(!hidePass())"
+          [attr.aria-label]="hidePass() ? 'Mostrar senha' : 'Ocultar senha'"
+          [matTooltip]="hidePass() ? 'Mostrar senha' : 'Ocultar senha'">
+          <mat-icon aria-hidden="true">
+            {{ hidePass() ? 'visibility_off' : 'visibility' }}
+          </mat-icon>
+        </button>
+
+        @if (passwordCtrl.invalid && passwordCtrl.touched) {
+          <mat-error id="error-password" role="alert">
+            {{ passwordErrorMsg() }}
+          </mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Linha: Lembrar-me -->
+      <div class="login-form__options">
+        <mat-checkbox
+          formControlName="rememberMe"
+          color="primary"
+          aria-label="Manter sessão ativa por 30 dias">
+          Lembrar-me
+        </mat-checkbox>
+        <a
+          href="#"
+          class="login-form__forgot"
+          aria-label="Recuperar senha esquecida"
+          (click)="$event.preventDefault()">
+          Esqueci minha senha
+        </a>
+      </div>
+
+      <!-- Alerta de erro global da API -->
+      @if (errorMsg()) {
+        <div
+          class="login-alert"
+          role="alert"
+          aria-live="polite">
+          <mat-icon aria-hidden="true" class="login-alert__icon">error_outline</mat-icon>
+          <span>{{ errorMsg() }}</span>
+        </div>
+      }
+
+      <!-- Botão de submit com estado de loading -->
+      <button
+        mat-flat-button
+        color="primary"
+        type="submit"
+        class="login-form__submit"
+        [disabled]="isLoading()"
+        [attr.aria-busy]="isLoading()"
+        [attr.aria-label]="isLoading() ? 'Autenticando, aguarde...' : 'Entrar na plataforma'">
+
+        @if (isLoading()) {
+          <mat-spinner
+            diameter="20"
+            aria-hidden="true"
+            class="login-form__spinner">
+          </mat-spinner>
+          <span>{{ btnLabel() }}</span>
+        } @else {
+          <ng-container>
+            <mat-icon aria-hidden="true">login</mat-icon>
+            <span>{{ btnLabel() }}</span>
+          </ng-container>
+        }
+      </button>
+
+    </form>
+
+    <!-- Rodapé do card -->
+    <footer class="login-footer" aria-label="Informações da plataforma">
+      <span>© {{ currentYear }} AppSevenAdmin</span>
+      <span aria-hidden="true">·</span>
+      <a href="#" class="login-footer__link" (click)="$event.preventDefault()">Termos de uso</a>
+    </footer>
+
+  </div>
+</div>

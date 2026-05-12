@@ -1,0 +1,242 @@
+// ── Variáveis locais ─────────────────────────────────────────────
+$card-width: 420px;
+$card-radius: 12px;
+$transition-speed: 0.2s;
+
+// ── Utilitário: acessibilidade ────────────────────────────────────
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// ── Wrapper full-screen ───────────────────────────────────────────
+.login-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 1rem;
+  background: linear-gradient(135deg, #f0f4ff 0%, #e8eaf6 100%);
+
+  // Dark mode
+  @media (prefers-color-scheme: dark) {
+    background: linear-gradient(135deg, #1a1f2e 0%, #12161e 100%);
+  }
+  .dark & {
+    background: linear-gradient(135deg, #1a1f2e 0%, #12161e 100%);
+  }
+}
+
+// ── Card ──────────────────────────────────────────────────────────
+.login-card {
+  width: 100%;
+  max-width: $card-width;
+  border-radius: $card-radius;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  animation: card-enter 0.4s ease both;
+
+  .dark & {
+    background: #1e2433;
+  }
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+// ── Branding / Topo ───────────────────────────────────────────────
+.login-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2.5rem 2rem 1.5rem;
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3f51b5, #5c6bc0);
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 16px rgba(63, 81, 181, 0.3);
+
+    mat-icon {
+      font-size: 2rem;
+      width: 2rem;
+      height: 2rem;
+      color: #fff;
+    }
+  }
+
+  &__title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin: 0 0 0.25rem;
+    letter-spacing: -0.01em;
+
+    .dark & { color: #e8eaf6; }
+  }
+
+  &__subtitle {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin: 0;
+
+    .dark & { color: #9ca3af; }
+  }
+}
+
+// ── Formulário ────────────────────────────────────────────────────
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem 2rem 1rem;
+
+  &__field {
+    width: 100%;
+
+    // Aumenta o touch target nos ícones
+    .mat-mdc-form-field-icon-prefix,
+    .mat-mdc-form-field-icon-suffix {
+      color: #6b7280;
+    }
+  }
+
+  // Linha de opções: lembrar-me + esqueci senha
+  &__options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0.25rem 0 0.5rem;
+  }
+
+  &__forgot {
+    font-size: 0.8125rem;
+    color: #3f51b5;
+    text-decoration: none;
+    transition: color $transition-speed;
+
+    &:hover { color: #1a237e; text-decoration: underline; }
+
+    .dark & { color: #7986cb; }
+    .dark &:hover { color: #c5cae9; }
+  }
+
+  // Botão submit
+  &__submit {
+    width: 100%;
+    height: 48px;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border-radius: 8px;
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: box-shadow $transition-speed;
+
+      // Garante alinhamento vertical perfeito do ícone e texto
+      mat-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        vertical-align: middle;
+        font-size: 1.5rem;
+        height: 1.5rem;
+        width: 1.5rem;
+        line-height: 1;
+        margin-right: 0.25rem;
+        /* Remove deslocamento extra */
+        position: relative;
+        top: 0;
+      }
+
+    &:not(:disabled):hover {
+      box-shadow: 0 4px 14px rgba(63, 81, 181, 0.4);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+  }
+
+  // Spinner dentro do botão
+  &__spinner {
+    display: inline-block;
+  }
+}
+
+// ── Alerta de erro da API ─────────────────────────────────────────
+.login-alert {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #b91c1c;
+  font-size: 0.875rem;
+  animation: shake 0.3s ease;
+
+  .dark & {
+    background: #2c1a1a;
+    border-color: #7f1d1d;
+    color: #fca5a5;
+  }
+
+  &__icon {
+    font-size: 1.125rem;
+    width: 1.125rem;
+    height: 1.125rem;
+    flex-shrink: 0;
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%       { transform: translateX(-4px); }
+  75%       { transform: translateX(4px); }
+}
+
+// ── Rodapé ────────────────────────────────────────────────────────
+.login-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem 1.5rem;
+  font-size: 0.75rem;
+  color: #9ca3af;
+
+  &__link {
+    color: inherit;
+    text-decoration: none;
+    &:hover { text-decoration: underline; }
+  }
+}

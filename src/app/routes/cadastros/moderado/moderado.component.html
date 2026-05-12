@@ -1,0 +1,44 @@
+<div class="p-6">
+  <div class="flex items-center justify-between mb-6">
+    <div>
+      <h2 class="text-xl font-bold text-gray-800 dark:text-gray-100">Moderadores</h2>
+      <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+        Gerencie os moderadores do sistema
+      </p>
+    </div>
+    <button
+      mat-flat-button
+      color="primary"
+      class="flex items-center gap-1"
+      (click)="openDialog()"
+      aria-label="Adicionar novo moderador">
+      <mat-icon>add</mat-icon>
+      Novo Moderador
+    </button>
+  </div>
+
+  <mtx-grid
+    [data]="rows()"
+    [columns]="columns"
+    [loading]="loading()"
+    [pageOnFront]="true"
+    [showPaginator]="true"
+    [pageSize]="10"
+    [pageSizeOptions]="[5, 10, 25, 50]"
+    [sortOnFront]="true"
+    [rowHover]="true"
+    [cellTemplate]="{ actions: actionsTpl }"
+    aria-label="Tabela de Moderadores">
+  </mtx-grid>
+
+  <ng-template #actionsTpl let-row>
+    <div class="flex flex-row items-center gap-0.5">
+      <button mat-icon-button color="primary" matTooltip="Editar moderador" (click)="openDialog(row)" aria-label="Editar">
+        <mat-icon class="text-lg">edit</mat-icon>
+      </button>
+      <button mat-icon-button color="warn" matTooltip="Excluir moderador" (click)="delete(row)" aria-label="Excluir">
+        <mat-icon class="text-lg">delete</mat-icon>
+      </button>
+    </div>
+  </ng-template>
+</div>

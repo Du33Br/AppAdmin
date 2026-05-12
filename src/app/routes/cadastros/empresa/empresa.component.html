@@ -1,0 +1,46 @@
+<div class="p-6">
+  <!-- Cabeçalho da página -->
+  <div class="flex items-center justify-between mb-6">
+    <div>
+      <h2 class="text-xl font-bold text-gray-800 dark:text-gray-100">Empresas</h2>
+      <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+        Gerencie as empresas cadastradas no sistema
+      </p>
+    </div>
+    <button
+      mat-flat-button
+      color="primary"
+      class="flex items-center gap-1"
+      (click)="openDialog()"
+      aria-label="Adicionar nova empresa">
+      <mat-icon>add</mat-icon>
+      Nova Empresa
+    </button>
+  </div>
+
+  <!-- Tabela -->
+  <mtx-grid
+    [data]="rows()"
+    [columns]="columns"
+    [loading]="loading()"
+    [pageOnFront]="true"
+    [showPaginator]="true"
+    [pageSize]="10"
+    [pageSizeOptions]="[5, 10, 25, 50]"
+    [sortOnFront]="true"
+    [rowHover]="true"
+    [cellTemplate]="{ actions: actionsTpl }"
+    aria-label="Tabela de Empresas">
+  </mtx-grid>
+
+  <ng-template #actionsTpl let-row>
+    <div class="flex flex-row items-center gap-0.5">
+      <button mat-icon-button color="primary" matTooltip="Editar empresa" (click)="openDialog(row)" aria-label="Editar">
+        <mat-icon class="text-lg">edit</mat-icon>
+      </button>
+      <button mat-icon-button color="warn" matTooltip="Excluir empresa" (click)="delete(row)" aria-label="Excluir">
+        <mat-icon class="text-lg">delete</mat-icon>
+      </button>
+    </div>
+  </ng-template>
+</div>

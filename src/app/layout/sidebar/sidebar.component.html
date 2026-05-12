@@ -1,0 +1,58 @@
+<nav class="flex flex-col h-full w-64 bg-white dark:bg-gray-800 shadow-md border-r border-gray-200 dark:border-gray-700">
+
+  <!-- Logo / Brand -->
+  <div class="flex items-center justify-center h-16 border-b border-gray-200 dark:border-gray-700 px-4">
+    <mat-icon class="text-primary-700 mr-2">admin_panel_settings</mat-icon>
+    <span class="text-base font-bold text-gray-800 dark:text-gray-100 truncate">
+      AppSevenAdmin
+    </span>
+  </div>
+
+  <!-- Menu de navegação -->
+  <nav class="flex-1 overflow-y-auto overflow-x-hidden py-2" aria-label="Menu principal">
+    @for (item of navItems(); track item.label) {
+      @if (item.type === 'group') {
+        <!-- Cabeçalho de grupo -->
+        <div class="px-4 pt-4 pb-1 select-none">
+          <span class="text-[0.65rem] font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500">
+            {{ item.label }}
+          </span>
+        </div>
+      } @else {
+        <!-- Item de navegação -->
+        <a
+          [routerLink]="item.route"
+          routerLinkActive="active-link"
+          [matTooltip]="!sidebarService.isOpen() ? item.label : ''"
+          matTooltipPosition="right"
+          class="sidebar-nav-item flex items-center gap-2 px-4 py-2 rounded-lg mx-2 mb-0.5
+                 transition-colors no-underline
+                 text-gray-700 dark:text-gray-300
+                 hover:bg-gray-100 dark:hover:bg-gray-700"
+          [attr.aria-label]="item.label">
+          <mat-icon aria-hidden="true" class="sidebar-icon">{{ item.icon }}</mat-icon>
+          <span class="text-sm font-medium">{{ item.label }}</span>
+        </a>
+      }
+    }
+  </nav>
+
+  <mat-divider></mat-divider>
+
+
+  <!-- Footer do sidebar -->
+  <div class="p-4 flex flex-col gap-2 items-center">
+    <button
+      mat-flat-button
+      color="primary"
+      type="button"
+      class="sidebar-logout-btn w-full flex items-center justify-center gap-2 text-xs font-semibold rounded-md py-2 px-2 mt-1 transition-colors hover:bg-primary-600/90 dark:hover:bg-primary-400/80"
+      (click)="logout()"
+      aria-label="Deslogar">
+      <mat-icon fontIcon="logout" aria-hidden="true" class="text-base"></mat-icon>
+      Sair
+    </button>
+    <span class="text-xs text-gray-400 text-center select-none">v1.0.0</span>
+  </div>
+
+</nav>

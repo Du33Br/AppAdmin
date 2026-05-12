@@ -1,0 +1,86 @@
+
+// @use deve vir ANTES de qualquer outra regra em SCSS
+@use '@angular/material' as mat;
+
+// Tailwind CSS
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+// Angular Material M3 - inicialização global
+@include mat.core();
+
+// Tema claro (API M3 do Angular Material 18)
+$app-light-theme: mat.define-theme((
+  color: (
+    theme-type: light,
+    primary:    mat.$violet-palette,
+    tertiary:   mat.$orange-palette,
+  ),
+  typography: (
+    brand-family: 'Roboto',
+    plain-family: 'Roboto',
+  ),
+  density: (
+    scale: 0,
+  ),
+));
+
+// Tema escuro (classe .dark no <html>)
+$app-dark-theme: mat.define-theme((
+  color: (
+    theme-type: dark,
+    primary:  mat.$violet-palette,
+    tertiary: mat.$orange-palette,
+  ),
+  density: (
+    scale: 0,
+  ),
+));
+
+:root {
+  @include mat.all-component-themes($app-light-theme);
+}
+
+.dark {
+  @include mat.all-component-colors($app-dark-theme);
+}
+
+// Estilos globais
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+// ── MtxGrid: botões de ação compactos e em linha ─────────────────
+mtx-grid {
+  // A célula que contém os botões de ação: flex row
+  mtx-grid-cell {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 2px;
+  }
+
+  // Botões de ícone menores (mat-icon-button padrão é 40px)
+  .mtx-grid-action-button.mat-mdc-icon-button {
+    width: 32px !important;
+    height: 32px !important;
+    padding: 4px !important;
+    line-height: 32px;
+
+    .mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+      line-height: 18px;
+    }
+  }
+}

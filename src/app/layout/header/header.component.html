@@ -1,0 +1,39 @@
+<mat-toolbar class="flex items-center justify-between shadow-sm bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 !px-4">
+
+  <!-- Botão de toggle do sidebar -->
+  <button
+    mat-icon-button
+    (click)="sidebarService.toggle()"
+    matTooltip="Toggle menu"
+    aria-label="Toggle sidebar">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <span class="text-lg font-semibold text-gray-800 dark:text-gray-100 ml-2 flex-1">
+    AppSevenAdmin
+  </span>
+
+  <!-- Ações do header -->
+  <div class="flex items-center gap-2">
+
+    <!-- Toggle de tema -->
+    <button
+      mat-icon-button
+      (click)="themeService.toggle()"
+      [matTooltip]="themeService.mode() === 'dark' ? 'Modo claro' : 'Modo escuro'"
+      aria-label="Toggle theme">
+      <mat-icon>{{ themeService.mode() === 'dark' ? 'light_mode' : 'dark_mode' }}</mat-icon>
+    </button>
+
+    <!-- Notificações -->
+    <button mat-icon-button matTooltip="Notificações" aria-label="Notificações">
+      <mat-icon>notifications</mat-icon>
+    </button>
+
+    <!-- Perfil do usuário -->
+    <button mat-icon-button matTooltip="Perfil" aria-label="Perfil">
+      <mat-icon>account_circle</mat-icon>
+    </button>
+
+  </div>
+</mat-toolbar>

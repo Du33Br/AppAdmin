@@ -1,0 +1,83 @@
+// Botão de logout no sidebar
+.sidebar-logout-btn {
+  min-height: 36px;
+  box-shadow: none;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  background: var(--mat-primary, #3f51b5);
+  color: #fff;
+  .dark & {
+    background: #3f51b5;
+    color: #fff;
+  }
+  mat-icon {
+    font-size: 1.1rem;
+    margin-right: 0.25rem;
+    vertical-align: middle;
+  }
+  &:hover {
+    background: #303f9f;
+    color: #fff;
+  }
+}
+// Ajusta tamanho e alinhamento dos ícones do menu do sidebar
+.sidebar-icon {
+  font-size: 1.2rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  text-decoration: none;
+
+  span {
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+:host {
+  display: block;
+  height: 100%;
+  min-width: 0;
+  max-width: 16rem; // 64 Tailwind = 256px
+  width: 100%;
+  overflow-x: hidden;
+}
+
+nav {
+  min-width: 0;
+  max-width: 16rem;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+mat-nav-list {
+  min-width: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.active-link {
+  background-color: rgba(63, 81, 181, 0.12);
+  color: #3f51b5;
+  font-weight: 600;
+
+  .dark & {
+    background-color: rgba(121, 134, 203, 0.18);
+    color: #7986cb;
+  }
+
+  mat-icon {
+    color: inherit;
+  }
+}
