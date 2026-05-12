@@ -39,7 +39,7 @@ import { ModeradoRequest } from '../../../doc/api-contracts.interfaces';
   template: `
     <h2 mat-dialog-title>{{ data?.id ? 'Editar' : 'Novo' }} Moderador</h2>
     <mat-dialog-content>
-      <form [formGroup]="form" class="flex flex-col gap-3 pt-2 min-w-[400px]">
+      <form [formGroup]="form" class="flex flex-col gap-3 pt-2">
         <mat-form-field appearance="outline" class="w-full">
           <mat-label>Nome</mat-label>
           <input
@@ -95,6 +95,9 @@ import { ModeradoRequest } from '../../../doc/api-contracts.interfaces';
             type="number"
             aria-label="ID da empresa"
             placeholder="ID da empresa vinculada" />
+          @if (form.get('empresaId')?.hasError('required') && form.get('empresaId')?.touched) {
+            <mat-error>ID da Empresa é obrigatório</mat-error>
+          }
         </mat-form-field>
       </form>
     </mat-dialog-content>
@@ -125,7 +128,7 @@ export class ModeradoDialogComponent {
         ? []
         : [Validators.required, Validators.minLength(6)],
     ],
-    empresaId: [this.data?.empresaId ?? null as number | null],
+    empresaId: [this.data?.empresaId ?? null as number | null, [Validators.required]],
   });
 
   confirm(): void {

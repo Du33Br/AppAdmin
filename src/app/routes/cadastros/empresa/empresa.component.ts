@@ -62,6 +62,9 @@ import { Empresa, EmpresaRequest } from '../../../doc/api-contracts.interfaces';
             maxlength="15"
             aria-label="Documento CNPJ"
             placeholder="00.000.000/0000-00" />
+          @if (form.get('documento')?.hasError('required') && form.get('documento')?.touched) {
+            <mat-error>Documento é obrigatório</mat-error>
+          }
         </mat-form-field>
       </form>
     </mat-dialog-content>
@@ -85,7 +88,7 @@ export class EmpresaDialogComponent {
 
   readonly form = this.fb.group({
     razao: [this.data?.razao ?? '', [Validators.required, Validators.maxLength(150)]],
-    documento: [this.data?.documento ?? '', [Validators.maxLength(15)]],
+    documento: [this.data?.documento ?? '', [Validators.required, Validators.maxLength(15)]],
   });
 
   confirm(): void {

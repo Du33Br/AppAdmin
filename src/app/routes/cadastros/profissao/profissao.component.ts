@@ -47,6 +47,9 @@ import { Profissao, ProfissaoRequest } from '../../../doc/api-contracts.interfac
             formControlName="codigo"
             aria-label="Código da profissão"
             placeholder="Ex: 0101-05" />
+          @if (form.get('codigo')?.hasError('required') && form.get('codigo')?.touched) {
+            <mat-error>Código é obrigatório</mat-error>
+          }
         </mat-form-field>
 
         <mat-form-field appearance="outline" class="w-full">
@@ -81,7 +84,7 @@ export class ProfissaoDialogComponent {
   private readonly fb = inject(FormBuilder);
 
   readonly form = this.fb.group({
-    codigo: [this.data?.codigo ?? ''],
+    codigo: [this.data?.codigo ?? '', [Validators.required]],
     descricao: [this.data?.descricao ?? '', [Validators.required]],
   });
 
